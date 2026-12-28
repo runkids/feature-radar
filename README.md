@@ -70,6 +70,14 @@ Then say **"feature radar"** in your next session. That's it.
 
 You can also say **"feature radar quick"** for a fast scan, **"feature radar evaluate"** to jump to prioritization, or **"feature radar #2"** to deep-dive a specific opportunity.
 
+### Built it in another session?
+
+You don't need to report back. The next time you say **"feature radar"**, it compares your open opportunities with the commits made since its last check and asks once before updating anything:
+
+> "#3 looks finished (`a1b2c3d`), #5 is half done. Apply these updates?"
+
+It can also add a short note to your `AGENTS.md` or `CLAUDE.md`, so development sessions mark finished items as they go. It asks before adding it.
+
 ## What Happens Under the Hood
 
 Your agent analyzes your project — language, architecture, key features — and builds a structured knowledge base:
@@ -136,7 +144,7 @@ Just say the trigger phrase — the right workflow kicks in automatically.
 
 ### feature-radar (main workflow)
 
-The full 6-phase workflow. Analyzes your project, creates `.feature-radar/` with `base.md` (project dashboard), then runs: scan, archive, organize, gap analysis, evaluate, propose. Checkpoints after Phase 1, 3, and 5 let you steer mid-flow.
+The full 6-phase workflow. Analyzes your project, creates `.feature-radar/` with `base.md` (project dashboard), catches up on work finished since the last run, then runs: scan, archive, organize, gap analysis, evaluate, propose. Checkpoints after Phase 1, 3, and 5 let you steer mid-flow.
 
 **Modes** — pass an argument to run a subset of phases:
 
