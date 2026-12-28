@@ -6,6 +6,16 @@ Your AI agent is great at writing code. But ask it "what should we build next?" 
 
 Feature Radar fixes this. It creates an external brain (`.feature-radar/`) that persists across sessions — so your agent accumulates knowledge instead of starting from zero every time.
 
+## See a Real Result
+
+This ranking comes from running Feature Radar on this repository. The image is drawn from the saved files, and you can open each one to read the full reasoning.
+
+<a href=".feature-radar/opportunities/">
+  <img src="assets/example-ranking.png" alt="Ranked list of open opportunities for Feature Radar itself, with a tier, six scores, and the reason for each" width="100%">
+</a>
+
+Browse the output: [project overview](.feature-radar/base.md) · [open opportunities](.feature-radar/opportunities/) · [finished work](.feature-radar/archive/) · [decisions and patterns](.feature-radar/specs/) · [outside research](.feature-radar/references/)
+
 <p align="center">
   <img src="assets/feature-radar.svg" alt="A friendly radar uses project context and past decisions to identify meaningful feature opportunities" width="100%">
 </p>
