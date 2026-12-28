@@ -79,7 +79,7 @@ Then ask:
 - **(B) Save as opportunity draft** — write to `opportunities/{nn}-{slug}.md` with Status: Open, decide later whether to scan
 
 If (A): Pass the summary as context into ## Workflow Step 1, with a narrowed focus on the identified direction.
-If (B): Create the opportunity file following `references/SPEC.md` § 3.3, populate fields from the intake summary, then run the Annotation Checkpoint per `references/WORKFLOW-PATTERNS.md`. After approval, present Completion Summary and suggest "run a focused scan around this direction" as a next step.
+If (B): Create the opportunity file following `references/SPEC.md` § 3.3, populate fields from the intake summary, set `**Created**` to today, leave out Tier and Evaluated because it has not been evaluated, then run the Annotation Checkpoint per `references/WORKFLOW-PATTERNS.md`. After approval, present Completion Summary and suggest "run a focused scan around this direction" as a next step.
 
 ## Workflow
 
@@ -113,7 +113,7 @@ If (B): Create the opportunity file following `references/SPEC.md` § 3.3, popul
 | **Architectural fit** | Does it align with our core philosophy? |
 | **Ecosystem timing** | Is the ecosystem ready? |
 
-6. **Create opportunity files** — for each viable candidate, write `.feature-radar/opportunities/{nn}-{slug}.md`
+6. **Create opportunity files** — for each viable candidate, write `.feature-radar/opportunities/{nn}-{slug}.md`. Set `**Created**` to today and record the step 5 result per `references/SPEC.md` §3.6, using the tiers from Phase 5 in SKILL.md
 7. **Checkpoint — Review & Annotate** per `references/WORKFLOW-PATTERNS.md`
 
 Present scan results using this format:

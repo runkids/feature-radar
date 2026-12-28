@@ -95,12 +95,18 @@ A feature in terminal state.
 **Status**: {status}
 **Ref**: {upstream issue/PR links, if any}
 **Implemented**: {code paths / commits, if Done}
+**Created**: {YYYY-MM-DD}
+**Archived**: {YYYY-MM-DD}
+**Revisit when**: {condition or date, if Deferred}
 
 ## Description
 {What the feature does and why it was requested}
 
 ## Implementation Notes
 {Key decisions, trade-offs, and anything future maintainers should know}
+
+## Evaluations
+{Moved unchanged from the opportunity, if it had any — see section 3.6}
 ```
 
 **Fields:**
@@ -110,6 +116,9 @@ A feature in terminal state.
 | Status | YES | `Done` \| `Covered` \| `Rejected` \| `N/A` \| `Deferred` |
 | Ref | NO | URL(s) to issues, PRs, or external references |
 | Implemented | NO | Code paths or commit references (expected when Status is `Done`) |
+| Created | NO | Date the item was first recorded, kept from the opportunity |
+| Archived | NO | Date it reached this status |
+| Revisit when | If `Deferred` | Condition or date that should reopen the question |
 
 **Status enum definitions:**
 
@@ -135,6 +144,9 @@ An open feature not yet implemented.
 **Effort**: {effort}
 **Implemented**: {code paths / commits, only when finished and awaiting archival}
 **Ref**: {upstream issue/PR links, if any}
+**Created**: {YYYY-MM-DD}
+**Tier**: {tier from the latest evaluation}
+**Evaluated**: {YYYY-MM-DD of the latest evaluation}
 
 ## Description
 {What the feature does and the problem it solves}
@@ -144,6 +156,9 @@ An open feature not yet implemented.
 
 ## Our Position
 {Honest assessment — do we actually want this? Why or why not?}
+
+## Evaluations
+{See section 3.6}
 ```
 
 **Fields:**
@@ -155,6 +170,11 @@ An open feature not yet implemented.
 | Effort | YES | `Low` \| `Medium` \| `High` |
 | Implemented | NO | Code paths or commit references. Marks work reported as finished but not yet confirmed and archived |
 | Ref | NO | URL(s) to issues, PRs, or external references |
+| Created | NO | Date the item was first recorded |
+| Tier | NO | `Build next` \| `Build soon` \| `Monitor` \| `Skip`. Absent until evaluated |
+| Evaluated | NO | Date of the latest evaluation, including one that changed nothing. Present whenever `Tier` is |
+
+Write `Created` on every new item. For an older file without it, use the date the file was first committed, or leave it out; never guess.
 
 **Effort guidelines:**
 
@@ -227,6 +247,29 @@ External observations, inspiration, ecosystem trends, and research findings.
 - Always include source URL and date for traceability
 - Date format: `YYYY-MM-DD`
 
+### 3.6 Evaluations
+
+The `## Evaluations` section records how an item was ranked and why, newest first, so a later session can see the reasoning and what changed since.
+
+```markdown
+## Evaluations
+
+### {YYYY-MM-DD} — {Tier}
+
+| Demand | Value | Innovation | Effort/Impact | Fit | Timing |
+|--------|-------|------------|---------------|-----|--------|
+| {H/M/L} | {H/M/L} | {H/M/L} | {H/M/L} | {H/M/L} | {H/M/L} |
+
+**Why**: {the evidence that decided the tier, and what changed since the previous entry}
+**Would change if**: {what would move it to another tier}
+```
+
+- `H` is always favorable: `H` for Effort/Impact means a lot of benefit for the cost.
+- Add an entry when the tier or any score changes. If nothing changed, only update `**Evaluated**`.
+- Never rewrite or delete an older entry. A second evaluation on the same day replaces that day's entry.
+- `**Tier**` MUST match the newest entry.
+- If the user overrides the ranking, record their tier and say in `**Why**` that it was their decision.
+
 ## 4. Lifecycle
 
 ### 4.1 Status Transitions
@@ -244,7 +287,8 @@ opportunities/              archive/
 
 - Features flow from `opportunities/` to `archive/` when they reach a terminal state.
 - Features may also be created directly in `archive/` if already resolved at discovery time.
-- `Deferred` items MUST be periodically re-evaluated. "Deferred" is not permanent — include rationale and conditions for re-evaluation.
+- `Deferred` items MUST be periodically re-evaluated. "Deferred" is not permanent — include rationale and conditions for re-evaluation in `**Revisit when**`.
+- A `Deferred` item can return to `opportunities/` when the user agrees. It keeps its number, `Created` date and evaluations; set Status to `Open`, assess `**Impact**` and `**Effort**` again, and remove `**Archived**` and `**Revisit when**`.
 
 ### 4.2 Numbering
 

@@ -32,6 +32,13 @@ counts() {
     > .feature-radar/base.md
 }
 
+# evaluated TIER DATE NEWEST_ENTRY_TIER
+evaluated() {
+  opportunity 02 Open Medium Low
+  printf '**Created**: 2026-01-05\n**Tier**: %s\n**Evaluated**: %s\n\n## Evaluations\n\n### 2026-02-01 — %s\n\n**Why**: x\n\n### 2026-01-05 — Skip\n' "$@" \
+    >> .feature-radar/opportunities/02-item.md
+}
+
 # expect NAME EXIT_CODE [TEXT_IN_OUTPUT]
 expect() {
   local output code
@@ -91,6 +98,27 @@ expect "spec without classification warns" 0 "no '## Pattern'"
 
 new_project; printf '# X\n' > .feature-radar/specs/ecosystem-trends.md; counts 1 1 1 0
 expect "ecosystem trends need no classification" 0 "all checks passed"
+
+new_project; evaluated "Build next" 2026-02-10 "Build next"
+expect "evaluated opportunity" 0 "all checks passed"
+
+new_project; evaluated Soon 2026-02-10 Soon
+expect "unknown tier" 1 "'Soon' is not one of: Build next | Build soon | Monitor | Skip"
+
+new_project; evaluated Monitor "last week" Monitor
+expect "invalid evaluation date" 1 "'last week' is not a YYYY-MM-DD date"
+
+new_project; evaluated Monitor 2026-02-10 "Build soon"
+expect "tier differs from newest evaluation" 0 "newest evaluation says 'Build soon'"
+
+new_project; printf '**Tier**: Monitor\n' >> .feature-radar/opportunities/02-item.md
+expect "tier without date or evaluation" 0 "**Tier**: has no **Evaluated**: date"
+
+new_project; printf '# 01. Old\n\n**Status**: Deferred\n' > .feature-radar/archive/01-old.md
+expect "deferred without condition warns" 0 "no **Revisit when**: condition"
+
+new_project; printf '# 01. Old\n\n**Status**: Deferred\n**Created**: 2026-01-05\n**Archived**: 2026-02-01\n**Revisit when**: two users ask\n' > .feature-radar/archive/01-old.md
+expect "deferred with condition" 0 "all checks passed"
 
 new_project; { cat .feature-radar/opportunities/02-item.md; yes 'long line of text' | head -20000; } > "$TMP/long.md"
 mv "$TMP/long.md" .feature-radar/opportunities/02-item.md

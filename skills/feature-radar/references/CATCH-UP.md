@@ -55,7 +55,7 @@ Do NOT archive an item or change its Status until the user confirms.
 
 For each confirmed item:
 
-- **Archive** — create `archive/{nn}-{slug}.md` with the same number (SPEC.md §3.2), complete all 5 checks in SPEC.md §4.3, then delete the `opportunities/` file.
+- **Archive** — create `archive/{nn}-{slug}.md` with the same number, dates, and evaluations (SPEC.md §3.2), complete all 5 checks in SPEC.md §4.3, then delete the `opportunities/` file.
 - **Partially Done** — update Status and record what remains in Design Notes.
 
 If the user rejects a proposal based on an `**Implemented**` line, remove that line so it is not proposed again.

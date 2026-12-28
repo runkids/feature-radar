@@ -194,7 +194,7 @@ For each archive candidate:
 ### Phase 3: Organize Open Opportunities
 
 1. Create `opportunities/{nn}-{slug}.md`
-2. Assess **Impact** and **Effort** realistically
+2. Set `**Created**` to today, and assess **Impact** and **Effort** realistically
 3. Write an honest "Our Position" — do we actually want this?
 
 **Checkpoint**: Present opportunities using this format, then ask "Continue to Phase 4?"
@@ -215,6 +215,10 @@ Find implemented features that docs don't mention:
 
 ### Phase 5: Evaluate & Prioritize
 
+Read each item's `**Tier**` and newest `## Evaluations` entry first. Score it on current evidence, then compare: when the result differs, name what changed. Do not repeat an old score without checking it.
+
+In full and evaluate modes, also check `Deferred` items in `archive/`. If a `**Revisit when**` condition is met, tell the user and ask whether to reopen the item (SPEC.md §4.1).
+
 | Criterion | Question |
 |-----------|----------|
 | **Real user demand** | Are users actually asking for this? |
@@ -230,16 +234,18 @@ Rank into tiers:
 - **Monitor**: Low demand or premature
 - **Skip**: Conflicts with philosophy or negligible value
 
-**Checkpoint**: Present tier ranking using this format, then ask "Continue to Phase 6 (Propose)?"
+**Record**: Write each result to its opportunity file per `references/SPEC.md` §3.6 — the `## Evaluations` entry, `**Tier**`, and `**Evaluated**`. Do this before the checkpoint so the ranking is kept even if the session ends there.
+
+**Checkpoint**: Present tier ranking using this format. If the user corrects a ranking, update its file. Then ask "Continue to Phase 6 (Propose)?"
 
 ```
 Phase 5 complete:
-| Tier | # | Opportunity | Demand | Value | Innovation | Effort/Impact | Fit | Timing |
-|------|---|------------|--------|-------|------------|--------------|-----|--------|
-| Build next | {nn} | {title} | {H/M/L} | {H/M/L} | {H/M/L} | {H/M/L} | {H/M/L} | {H/M/L} |
-| Build soon | ... | | | | | | |
-| Monitor    | ... | | | | | | |
-| Skip       | ... | | | | | | |
+| Tier | # | Opportunity | Demand | Value | Innovation | Effort/Impact | Fit | Timing | Since last |
+|------|---|------------|--------|-------|------------|--------------|-----|--------|------------|
+| Build next | {nn} | {title} | {H/M/L} | {H/M/L} | {H/M/L} | {H/M/L} | {H/M/L} | {H/M/L} | {new / unchanged / was Monitor: reason} |
+| Build soon | ... | | | | | | | | |
+| Monitor    | ... | | | | | | | | |
+| Skip       | ... | | | | | | | | |
 ```
 
 ### Phase 6: Propose & Decide
@@ -269,4 +275,4 @@ Follow the template in `references/DIRECTIVES.md`, with workflow name "Planning"
 - **Don't undercount.** Multiple independent asks = strong signal.
 - **Chase value, not features.** Ask "what problem does this solve?" before "what does this do?"
 - **Be honest about effort.** Low < 1 day. Medium 1-3 days. High 1+ week.
-- **Challenge deferred items.** "Deferred" ≠ "forever" — re-evaluate each session.
+- **Challenge deferred items.** "Deferred" ≠ "forever" — check `**Revisit when**` each time you evaluate.

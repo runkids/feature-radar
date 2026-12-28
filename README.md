@@ -68,6 +68,14 @@ cp -r skills/* ~/.codex/skills/
 
 Then say **"feature radar"** in your next session. That's it — `feature-radar` is the only name you need to remember.
 
+### Why did we rank it that way?
+
+Every evaluation is saved in the opportunity file with its date, scores, and reasoning. Next time, your agent compares against it and tells you what moved:
+
+> "#2 was Monitor in March. Three users have asked since, so it's now Build next."
+
+Postponed features keep the condition that should bring them back, and your agent checks it whenever it ranks the backlog.
+
 ### Built it in another session?
 
 You don't need to report back. The next time you ask it to plan or scan, it compares your open opportunities with the commits made since its last check and asks once before updating anything:
