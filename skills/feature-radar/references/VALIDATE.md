@@ -40,6 +40,8 @@ If everything passes, say so and stop. When validation is the last step of anoth
 | Missing directory | Create it |
 | Missing `base.md` | Generate it per Bootstrap in SKILL.md |
 | Missing or wrong count in `base.md` | Add the row or correct the number |
+| Ranking does not match `opportunities/` | Run `scripts/ranking.sh` |
+| Broken ranking markers in `base.md` | Remove the leftover markers and table, then run `scripts/ranking.sh` |
 | `specs/` or `references/` filename not kebab-case | Rename the file and update links to it |
 | `specs/` file without a classification heading | Add the heading that fits: Pattern, Decision, Pitfall, or Technique |
 | `description` > 1024 chars | Cut the least essential trigger examples, keep what it does and "Use when" |

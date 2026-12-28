@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Tests for skills/feature-radar/scripts/validate.sh
+# Tests for validate.sh and ranking.sh in skills/feature-radar/scripts/
 # Usage: bash tests/validate_test.sh
 set -uo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 VALIDATE="$ROOT/skills/feature-radar/scripts/validate.sh"
+RANKING="$ROOT/skills/feature-radar/scripts/ranking.sh"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
@@ -51,6 +52,17 @@ expect() {
     failed=$((failed + 1))
     echo "FAIL - $1 (exit $code, expected $2 and '${3:-}')"
     printf '%s\n' "$output" | sed 's/^/       /'
+  fi
+}
+
+# check NAME ACTUAL EXPECTED
+check() {
+  run=$((run + 1))
+  if [ "$2" = "$3" ]; then
+    echo "ok   - $1"
+  else
+    failed=$((failed + 1))
+    printf 'FAIL - %s\n--- expected\n%s\n--- actual\n%s\n' "$1" "$3" "$2"
   fi
 }
 
@@ -129,6 +141,57 @@ expect "skill without name" 1 "missing 'name' field"
 
 new_project; rm -rf .feature-radar
 expect "project without .feature-radar" 0 "Skipped"
+
+new_project; evaluated Monitor 2026-02-10 Monitor
+printf '\n### 2026-02-01 — Build next\n' >> .feature-radar/opportunities/02-item.md
+expect "two evaluations on the same day" 0 "all checks passed"
+
+new_project; evaluated Monitor 2026-02-10 Monitor
+opportunity 03 Open High Low; opportunity 04 "Partially Done" High Medium; opportunity 05 Open Low Low
+printf '**Tier**: Build next\n**Evaluated**: 2026-02-10\n' >> .feature-radar/opportunities/04-item.md
+printf '**Implemented**: abc123\n**Tier**: Build next\n**Evaluated**: 2026-02-11\n' >> .feature-radar/opportunities/05-item.md
+sed 's/^# 03. Item/# 03. This | that/' .feature-radar/opportunities/03-item.md > "$TMP/03.md"
+mv "$TMP/03.md" .feature-radar/opportunities/03-item.md
+printf '# Base\n\n## Tracking Summary\n\nx\n\n## Directory Layout\n\ny\n' > .feature-radar/base.md
+bash "$RANKING" > /dev/null
+check "ranking is ordered and placed after the summary" "$(cat .feature-radar/base.md)" '# Base
+
+## Tracking Summary
+
+x
+
+## Ranking
+
+<!-- ranking:start -->
+| Tier | # | Opportunity | Status | Impact | Effort | Evaluated |
+|------|---|-------------|--------|--------|--------|-----------|
+| Build next | 04 | [Item](opportunities/04-item.md) | Partially Done | High | Medium | 2026-02-10 |
+| Build next | 05 | [Item](opportunities/05-item.md) | Awaiting confirmation | Low | Low | 2026-02-11 |
+| Monitor | 02 | [Item](opportunities/02-item.md) | Open | Medium | Low | 2026-02-10 |
+| Not evaluated | 03 | [This \| that](opportunities/03-item.md) | Open | High | Low | — |
+<!-- ranking:end -->
+
+## Directory Layout
+
+y'
+check "second run changes nothing" "$(bash "$RANKING")" "Ranking is current"
+
+new_project; bash "$RANKING" > /dev/null
+expect "current ranking" 0 "ranking is current"
+opportunity 02 Open High Low
+expect "outdated ranking warns" 0 "ranking does not match opportunities/"
+bash "$RANKING" > /dev/null
+expect "ranking updated in place" 0 "all checks passed"
+check "only one ranking section" "$(grep -c '^## Ranking' .feature-radar/base.md)" 1
+
+new_project; bash "$RANKING" > /dev/null; rm .feature-radar/opportunities/02-item.md; counts_before=$(grep -c '' .feature-radar/base.md)
+bash "$RANKING" > /dev/null
+check "ranking without opportunities" "$(grep -c '' .feature-radar/base.md)" "$((counts_before - 1))"
+
+new_project; echo '<!-- ranking:start -->' >> .feature-radar/base.md; cp .feature-radar/base.md "$TMP/before.md"
+bash "$RANKING" > /dev/null 2>&1
+check "broken markers leave base.md alone" "$(cat .feature-radar/base.md)" "$(cat "$TMP/before.md")"
+expect "broken markers" 1 "needs exactly one"
 
 cd "$ROOT" || exit 1
 expect "this repository" 0

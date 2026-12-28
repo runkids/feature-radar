@@ -10,6 +10,8 @@ YLW='\033[0;33m'
 GRN='\033[0;32m'
 RST='\033[0m'
 
+SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
+
 errors=0
 warnings=0
 
@@ -252,6 +254,16 @@ if [ -d ".feature-radar" ]; then
       fi
     done
     echo ""
+
+    # The ranking table is optional, but must match the opportunity files
+    ranking=0
+    message=$(bash "$SCRIPT_DIR/ranking.sh" --check 2>&1) || ranking=$?
+    case "$ranking" in
+      0) echo "[base.md ranking]"; pass "ranking is current"; echo "" ;;
+      1) echo "[base.md ranking]"; warn "ranking does not match opportunities/: run ranking.sh"; echo "" ;;
+      2) ;;
+      *) echo "[base.md ranking]"; error "$message"; echo "" ;;
+    esac
   fi
 else
   echo ""
