@@ -8,13 +8,9 @@ Feature Radar fixes this. It creates an external brain (`.feature-radar/`) that 
 
 ## See a Real Result
 
-This ranking comes from running Feature Radar on this repository. The image is drawn from the saved files, and you can open each one to read the full reasoning.
+This ranking comes from running Feature Radar on this repository. The image is drawn from the files it saved in `.feature-radar/`.
 
-<a href=".feature-radar/base.md#ranking">
-  <img src="assets/example-ranking.png" alt="Ranked list of open opportunities for Feature Radar itself, with a tier, six scores, and the reason for each" width="100%">
-</a>
-
-Browse the output: [project overview](.feature-radar/base.md) · [open opportunities](.feature-radar/opportunities/) · [finished work](.feature-radar/archive/) · [decisions and patterns](.feature-radar/specs/) · [outside research](.feature-radar/references/)
+<img src="assets/example-ranking.png" alt="Ranked list of open opportunities for Feature Radar itself, with a tier, six scores, and the reason for each" width="100%">
 
 <p align="center">
   <img src="assets/feature-radar.svg" alt="A friendly radar uses project context and past decisions to identify meaningful feature opportunities" width="100%">
