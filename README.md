@@ -66,13 +66,21 @@ cp -r skills/* ~/.claude/skills/
 cp -r skills/* ~/.codex/skills/
 ```
 
-Then say **"feature radar"** in your next session. That's it.
+Then say **"feature radar"** in your next session. That's it — `feature-radar` is the only name you need to remember.
 
-You can also say **"feature radar quick"** for a fast scan, **"feature radar evaluate"** to jump to prioritization, or **"feature radar #2"** to deep-dive a specific opportunity.
+### Upgrading from the separate skills
+
+`feature-radar-scan`, `-archive`, `-learn`, `-ref`, and `-validate` are now part of `feature-radar`, and their commands no longer exist. Your `.feature-radar/` data stays as it is. Reinstall `feature-radar`, then remove the old copies so your agent doesn't pick them up. For a manual install:
+
+```bash
+rm -r ~/.claude/skills/feature-radar-{scan,archive,learn,ref,validate}
+```
+
+If you used an installer, remove those five skills with it instead.
 
 ### Built it in another session?
 
-You don't need to report back. The next time you say **"feature radar"**, it compares your open opportunities with the commits made since its last check and asks once before updating anything:
+You don't need to report back. The next time you ask it to plan or scan, it compares your open opportunities with the commits made since its last check and asks once before updating anything:
 
 > "#3 looks finished (`a1b2c3d`), #5 is half done. Apply these updates?"
 
@@ -126,60 +134,55 @@ flowchart TD
 
 **Archiving is not the end — it's a checkpoint.** Every shipped feature produces learnings, reveals new gaps, and opens new directions. Knowledge compounds instead of evaporating.
 
-## Skills Library
+## Just Say What You Want
 
-Just say the trigger phrase — the right workflow kicks in automatically.
+There is one skill. Describe what you want in your own words, in any language, and it picks the workflow.
 
-| Skill | Say this | What happens |
-|-------|----------|-------------|
-| **feature-radar** | "feature radar", "what should we build next" | Full 6-phase analysis: scan → archive → organize → gap analysis → evaluate → propose |
-| **scan** | "scan opportunities", "brainstorm ideas" | Discover new ideas from multiple sources → `opportunities/` |
-| **archive** | "archive feature", "this feature is done" | Move to `archive/` + mandatory learning extraction |
-| **learn** | "extract learnings", "save this decision" | Capture patterns & decisions → `specs/` |
-| **ref** | "add reference", "interesting approach" | Record external observations → `references/` |
-| **validate** | "validate", "check format", "lint skills" | Validate SKILL.md frontmatter + `.feature-radar/` files against format rules |
+| Say this | What happens |
+|----------|-------------|
+| `feature-radar` | Full 6-phase analysis: scan → archive → organize → gap analysis → evaluate → propose |
+| `feature-radar quick` | Phases 1-3 only — fast scan + archive + organize |
+| `feature-radar evaluate` | Phases 5-6 only — prioritize existing opportunities |
+| `feature-radar #2` | Deep-dive a single opportunity — evaluate + propose |
+| `feature-radar I have an idea...` | Talk the idea through, then save it → `opportunities/` |
+| `feature-radar find new ideas` | Search issues, the ecosystem, and related projects → `opportunities/` |
+| `feature-radar #3 is done` | Move to `archive/` + mandatory learning extraction |
+| `feature-radar remember this decision` | Capture patterns & decisions → `specs/` |
+| `feature-radar save this link` | Record external observations → `references/` |
+| `feature-radar check the files` | Validate `.feature-radar/` against the format rules |
 
 <details>
-<summary><strong>Skill details</strong></summary>
+<summary><strong>Workflow details</strong></summary>
 
-### feature-radar (main workflow)
+### Planning
 
-The full 6-phase workflow. Analyzes your project, creates `.feature-radar/` with `base.md` (project dashboard), catches up on work finished since the last run, then runs: scan, archive, organize, gap analysis, evaluate, propose. Checkpoints after Phase 1, 3, and 5 let you steer mid-flow.
+The first run analyzes your project and creates `.feature-radar/` with `base.md` (project dashboard). Later runs first catch up on work finished since the last check. Checkpoints after Phase 1, 3, and 5 let you steer mid-flow.
 
-**Modes** — pass an argument to run a subset of phases:
-
-| Argument | What it does |
-|----------|-------------|
-| *(none)* or `full` | All 6 phases (default) |
-| `quick` | Phases 1-3 only — fast scan + archive + organize |
-| `evaluate` | Phases 5-6 only — prioritize existing opportunities |
-| `#N` (e.g. `#2`) | Deep-dive a single opportunity — evaluate + propose |
-
-### scan
+### Ideas and scanning
 
 Discover new ideas — from creative brainstorming, user pain points, ecosystem evolution, technical possibilities, or cross-project research. Evaluates each candidate on 6 criteria including value uplift and innovation potential. Deduplicates against existing tracking.
 
-### archive
+### Archiving
 
-Archive a shipped, rejected, or covered feature. Then runs the mandatory extraction checklist: extract learnings → specs, derive new opportunities, update references, update trends. This is where knowledge compounds — the checklist ensures nothing gets lost.
+Archive a shipped, rejected, postponed, or covered feature. Then runs the mandatory extraction checklist: extract learnings → specs, derive new opportunities, update references, update trends. This is where knowledge compounds — the checklist ensures nothing gets lost.
 
-### learn
+### Learnings
 
 Capture reusable patterns, architectural decisions, and pitfalls from completed work. Names files by the pattern (e.g., `yaml-config-merge.md`), not the feature that produced it.
 
-### ref
+### References
 
 Record external observations — ecosystem trends, creative approaches, research findings, user feedback. Cites sources and dates, assesses implications, suggests new opportunities when relevant.
 
-### validate
+### Validation
 
-Checks SKILL.md frontmatter (description ≤ 1024 chars, kebab-case name) and `.feature-radar/` files against SPEC.md format rules. Reports errors and warnings, then auto-fixes what it can. Runs proactively after any edit to skills or `.feature-radar/` files.
+Checks `.feature-radar/` files against SPEC.md: structure, filenames, numbering, allowed values, and counts. Fixes what it can and asks about the rest. Runs automatically after `feature-radar` changes those files.
 
 </details>
 
-## How Skills Execute
+## How Workflows Execute
 
-Every skill follows the same model — deep understanding before action, structured checkpoints, verified completion:
+Every workflow except validation follows the same model — deep understanding before action, structured checkpoints, verified completion:
 
 ```mermaid
 flowchart TD
@@ -220,7 +223,12 @@ Any AI agent that supports [SKILL.md](https://github.com/anthropics/claude-code/
 
 ## Contributing
 
-Skills live in the `skills/` directory. Fork, branch, add your skill under `skills/{skill-name}/SKILL.md`, and submit a PR.
+Everything lives in `skills/feature-radar/`: `SKILL.md` routes requests and runs planning, and each other workflow has its own file in `references/`. Fork, branch, and submit a PR. Before you do, run:
+
+```bash
+bash skills/feature-radar/scripts/validate.sh
+bash tests/validate_test.sh
+```
 
 ## License
 

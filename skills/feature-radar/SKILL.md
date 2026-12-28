@@ -1,40 +1,67 @@
 ---
 name: feature-radar
 description: |
-  Full-cycle feature discovery, evaluation, and prioritization. Builds a persistent knowledge
-  base at .feature-radar/ and runs a 6-phase workflow to recommend what to build next.
-  Modes: full (all phases), quick (scan only), evaluate (prioritize), #N (deep-dive one).
-  MUST use this skill whenever the user asks about feature priorities, roadmaps, what to build,
-  or wants to evaluate/compare feature ideas — even if they don't say "feature radar" explicitly.
-  Use when the user wants to decide what to build next, rank or compare features and backlog
-  items, plan a roadmap or project direction, reassess deferred or open opportunities, or
-  mentions the .feature-radar/ directory.
+  Single entry point for feature planning. Keeps a persistent knowledge base in .feature-radar/,
+  recommends what to build next, and records ideas, outcomes, lessons, and references.
+  Just say what you want: "I have an idea...", "#3 is done", "remember this decision",
+  "save this link". Modes: full (default), quick, evaluate, #N (one item).
+  MUST use this skill whenever the user asks about feature priorities, roadmaps, or what to build,
+  even if they don't say "feature radar". Use when the user wants to brainstorm or find feature
+  ideas, rank or compare backlog items, reports a feature shipped, rejected, or postponed, wants
+  to keep a lesson or decision from finished work, shares an article, tool, or trend worth
+  tracking, or creates, checks, or edits files in .feature-radar/.
 ---
 
-# Feature Discovery & Prioritization
+# Feature Radar
 
-## Mode Routing
+The user only needs to remember `feature-radar`. Work out what they want from their words; never ask them to pick or name a workflow.
+
+## Routing
 
 <HARD-GATE>
-Parse the user argument BEFORE any other logic. Determine the mode:
+Decide the route from the user's argument or message BEFORE any other logic.
 
-| Argument | Mode | Phases |
-|----------|------|--------|
-| (none) or `full` | full | 1-6 (all) |
+**Planning** — run the phases in this file:
+
+| User says | Mode | Phases |
+|-----------|------|--------|
+| (nothing), `full`, "what should we build next" | full | 1-6 (all) |
 | `quick` | quick | 1-3 only |
-| `evaluate` | evaluate | 5-6 only |
-| `#N` (e.g. `#2`) | focus | Read opportunity N → Phase 5 (single item) → Phase 6 |
+| `evaluate`, "rank the backlog" | evaluate | 5-6 only |
+| `#N` (e.g. `#2`), "let's look at #2" | focus | Read opportunity N → Phase 5 (single item) → Phase 6 |
 
-If `.feature-radar/` already exists, complete "Subsequent Runs" in every mode before running any phase.
+**Capture and upkeep** — read the workflow file and follow it instead of the phases:
+
+| User says | Route | Workflow |
+|-----------|-------|----------|
+| "I have an idea...", "what if we..." | idea | `references/SCAN.md`, starting at Brainstorm Intake |
+| "find new ideas", "scan issues", "what are we missing" | scan | `references/SCAN.md`, starting at Workflow |
+| "#3 is done", "we shipped X", "drop #4", "postpone #5" | archive | `references/ARCHIVE.md` |
+| "remember this decision", "what did we learn" | learn | `references/LEARN.md` |
+| "save this link", "I saw X in another tool" | reference | `references/REF.md` |
+| "check the files", "validate" | validate | `references/VALIDATE.md` |
+| "address my notes" | notes | `references/WORKFLOW-PATTERNS.md` |
 
 Route rules:
+- The examples show intent, not required wording, and apply in any language.
+- `#N` alone means focus. `#N` with an outcome ("#3 is done") means archive.
+- If one message contains several requests, handle them in the order given.
+- If two routes fit equally well, ask one short question about what the user wants to happen.
+- Opportunity filenames are zero-padded: `#2` is `02-*.md`.
 - **full**: Follow normal workflow (Phase 1-6).
 - **quick**: Execute Phase 1-3, then skip to Completion Summary.
 - **evaluate**: Jump directly to Phase 5-6.
-- **focus (#N)**: Read `.feature-radar/opportunities/{N}-*.md`. If catch-up just archived it, report that and stop. If not found, list available opportunities and ask user to pick. Then run Phase 5 for that single opportunity, followed by Phase 6.
+- **focus (#N)**: Read `.feature-radar/opportunities/{nn}-*.md`. If catch-up just archived it, report that and stop. If not found, list available opportunities and ask user to pick. Then run Phase 5 for that single opportunity, followed by Phase 6.
 
-State the detected mode before proceeding: "Mode: {mode}"
+Before running the route:
+- `.feature-radar/` does not exist → complete Bootstrap first, then continue with the route. Exception: validate needs no Bootstrap.
+- Planning or scan → complete "Subsequent Runs".
+- Other routes → skip catch-up, so a quick note stays quick.
+
+State the route before proceeding: "Mode: {mode or route}"
 </HARD-GATE>
+
+All `references/` and `scripts/` paths are relative to the directory that contains this SKILL.md, not to the user's project.
 
 ## Bootstrap (First Run)
 
@@ -64,7 +91,7 @@ Complete ALL steps before presenting base.md to the user:
 After presenting base.md, support iterative refinement per `references/WORKFLOW-PATTERNS.md`.
 
 <HARD-GATE>
-Do NOT proceed to the Workflow until the user approves base.md.
+Do NOT proceed to the requested route until the user approves base.md.
 </HARD-GATE>
 
 ### base.md Template
@@ -89,7 +116,7 @@ Then offer the development handoff note per `references/CATCH-UP.md` step 5.
 
 ## Subsequent Runs
 
-On subsequent runs (`.feature-radar/` already exists):
+For planning and scan, when `.feature-radar/` already exists:
 1. Read existing `base.md` — do NOT overwrite
 2. Run reconciliation per `references/DEEP-READ.md` steps 2-6
 3. Run catch-up per `references/CATCH-UP.md` — find work finished in other sessions and confirm updates with the user
@@ -100,8 +127,8 @@ On subsequent runs (`.feature-radar/` already exists):
 <HARD-GATE>
 Read and follow `references/DIRECTIVES.md`.
 
-Additional directives for this skill:
-- **Do not skip phases outside mode rules** — follow the Mode Routing and Phase execution HARD-GATEs. For conditional phases, state the skip condition check result before deciding to skip.
+Additional directives for the planning phases:
+- **Do not skip phases outside mode rules** — follow the Routing and Phase execution HARD-GATEs. For conditional phases, state the skip condition check result before deciding to skip.
 - **Reconcile on subsequent runs** — see "Subsequent Runs" section above.
 </HARD-GATE>
 
@@ -157,7 +184,7 @@ Phase 1 complete:
 For each archive candidate:
 
 1. Create `archive/{nn}-{slug}.md`
-2. Run the **Archive Extraction Checklist** (mandatory):
+2. Run the **Archive Extraction Checklist** (mandatory, see `references/ARCHIVE.md`):
    - Extract learnings → `specs/`
    - Derive new opportunities → `opportunities/`
    - Update references → `references/`
@@ -232,7 +259,7 @@ After all cards, ask: **"Should we enter plan mode for [feature]?"**
 
 ## Completion Summary
 
-Follow the template in `references/DIRECTIVES.md`, with skill name "Complete" and an additional line:
+Follow the template in `references/DIRECTIVES.md`, with workflow name "Planning" and an additional line:
 `Top recommendation: {feature name} — {one-line pitch}`
 
 ## Guardrails

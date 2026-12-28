@@ -82,7 +82,7 @@ If the user agrees, append this block without changing anything else in the file
 <!-- feature-radar:start -->
 ## Feature Radar
 
-Planned work is tracked in `.feature-radar/opportunities/`. When you finish an item from there, add `**Implemented**: {commit or code paths}` below its `**Effort**` line. If only part of it is finished, set `**Status**: Partially Done` instead. Do not move or delete the file; the next `feature-radar` run confirms and archives it.
+Planned work is tracked in `.feature-radar/opportunities/`. When you finish an item from there, add `**Implemented**: {commit or code paths}` below its `**Effort**` line. If only part of it is finished, set `**Status**: Partially Done` instead. Do not move or delete the file; the next `feature-radar` planning run confirms and archives it.
 <!-- feature-radar:end -->
 ```
 
