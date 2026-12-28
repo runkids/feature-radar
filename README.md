@@ -68,16 +68,6 @@ cp -r skills/* ~/.codex/skills/
 
 Then say **"feature radar"** in your next session. That's it — `feature-radar` is the only name you need to remember.
 
-### Upgrading from the separate skills
-
-`feature-radar-scan`, `-archive`, `-learn`, `-ref`, and `-validate` are now part of `feature-radar`, and their commands no longer exist. Your `.feature-radar/` data stays as it is. Reinstall `feature-radar`, then remove the old copies so your agent doesn't pick them up. For a manual install:
-
-```bash
-rm -r ~/.claude/skills/feature-radar-{scan,archive,learn,ref,validate}
-```
-
-If you used an installer, remove those five skills with it instead.
-
 ### Built it in another session?
 
 You don't need to report back. The next time you ask it to plan or scan, it compares your open opportunities with the commits made since its last check and asks once before updating anything:
