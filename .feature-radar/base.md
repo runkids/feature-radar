@@ -31,21 +31,22 @@
 
 | Capability | Current State | Best-in-Class Reference | Opportunity |
 |------------|---------------|------------------------|-------------|
-| Show what the tool produces | ✗ | Backlog.md publishes its own board | #04 |
+| Show what the tool produces | ✓ | Backlog.md publishes its own board | Keep the README image current (#07) |
 | Test agent behavior | ✗ | Agent Skills evaluation guide | #05 |
 | View the whole ranking at once | partial, only in the conversation | Backlog.md board | #07 |
+| Run without someone answering checkpoints | ✗ | — | #11 |
 | Explain why an item is ranked where it is | ✓ | — | Keep building on the saved history |
 
 ## Tracking Summary
 
 | Category | Count | Description |
 |----------|-------|-------------|
-| archive/ | 3 | Completed, covered, rejected, or deferred features |
+| archive/ | 4 | Completed, covered, rejected, or deferred features |
 | opportunities/ | 7 | Open features not yet implemented |
-| specs/ | 3 | Cross-cutting patterns and architectural decisions |
+| specs/ | 4 | Cross-cutting patterns and architectural decisions |
 | references/ | 2 | External observations, inspiration, and ecosystem analysis |
 
-**Last Reconciled**: 1ab4a69c1401dc628caef85ff65f4174f2bd91f8 (2026-12-28)
+**Last Reconciled**: 730c05cfee78e9bf0cb2a39d54101c448c80d07c (2026-12-28)
 
 ## Directory Layout
 
