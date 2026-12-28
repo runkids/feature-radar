@@ -6,6 +6,12 @@ Your AI agent is great at writing code. But ask it "what should we build next?" 
 
 Feature Radar fixes this. It creates an external brain (`.feature-radar/`) that persists across sessions — so your agent accumulates knowledge instead of starting from zero every time.
 
+## See a Real Result
+
+This ranking comes from running Feature Radar on this repository. The image is drawn from the files it saved in `.feature-radar/`.
+
+<img src="assets/example-ranking.png" alt="Ranked list of open opportunities for Feature Radar itself, with a tier, six scores, and the reason for each" width="100%">
+
 <p align="center">
   <img src="assets/feature-radar.svg" alt="A friendly radar uses project context and past decisions to identify meaningful feature opportunities" width="100%">
 </p>
@@ -74,6 +80,8 @@ Every evaluation is saved in the opportunity file with its date, scores, and rea
 
 > "#2 was Monitor in March. Three users have asked since, so it's now Build next."
 
+The current ranking of all open features is a table in `base.md`, updated whenever an opportunity changes.
+
 Postponed features keep the condition that should bring them back, and your agent checks it whenever it ranks the backlog.
 
 ### Built it in another session?
@@ -84,13 +92,17 @@ You don't need to report back. The next time you ask it to plan or scan, it comp
 
 It can also add a short note to your `AGENTS.md` or `CLAUDE.md`, so development sessions mark finished items as they go. It asks before adding it.
 
+### Running it when you're away?
+
+In a scheduled or non-interactive run, your agent does not stop to ask. It adds ideas and evaluations, but leaves item status, the archive, and files outside `.feature-radar/` alone. Its questions wait in `base.md`, and it asks them the next time you're there.
+
 ## What Happens Under the Hood
 
 Your agent analyzes your project — language, architecture, key features — and builds a structured knowledge base:
 
 ```
 .feature-radar/
-├── base.md           ← Project dashboard: what you've built, where you're going
+├── base.md           ← Project dashboard: what you've built and the current ranking
 ├── archive/          ← Shipped, rejected, or covered features (with extracted learnings)
 ├── opportunities/    ← Open features ranked by impact and effort
 ├── specs/            ← Reusable patterns and architectural decisions
@@ -166,21 +178,21 @@ Archive a shipped, rejected, postponed, or covered feature. Then runs the mandat
 
 ### Learnings
 
-Capture reusable patterns, architectural decisions, and pitfalls from completed work. Names files by the pattern (e.g., `yaml-config-merge.md`), not the feature that produced it.
+Capture reusable patterns, architectural decisions, and pitfalls from completed work. Names files by the pattern (e.g., `yaml-config-merge.md`), not the feature that produced it. Saves first and tells you what it wrote, so you can correct it afterwards.
 
 ### References
 
-Record external observations — ecosystem trends, creative approaches, research findings, user feedback. Cites sources and dates, assesses implications, suggests new opportunities when relevant.
+Record external observations — ecosystem trends, creative approaches, research findings, user feedback. Cites sources and dates, notes what they mean for your project, and suggests a new opportunity when relevant. Saves without extra questions.
 
 ### Validation
 
-Checks `.feature-radar/` files against SPEC.md: structure, filenames, numbering, allowed values, and counts. Fixes what it can and asks about the rest. Runs automatically after `feature-radar` changes those files.
+Checks `.feature-radar/` files against SPEC.md: structure, filenames, numbering, allowed values, counts, and the ranking table. Fixes what it can and asks about the rest. Runs automatically after `feature-radar` changes those files.
 
 </details>
 
 ## How Workflows Execute
 
-Every workflow except validation follows the same model — deep understanding before action, structured checkpoints, verified completion:
+Planning, scanning, and archiving follow the same model — deep understanding before action, structured checkpoints, verified completion. Learnings, references, and validation skip these steps to stay quick.
 
 ```mermaid
 flowchart TD

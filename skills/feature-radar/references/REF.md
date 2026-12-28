@@ -2,11 +2,9 @@
 
 Record external observations into `.feature-radar/references/`.
 
-## Deep Read
+## Before You Start
 
-<HARD-GATE>
-Read and follow `references/DEEP-READ.md` — complete all 6 steps before proceeding.
-</HARD-GATE>
+Keep this quick. Read only Project Context in `base.md`, the file names in `.feature-radar/references/`, and any file there on the same subject. Skip `references/DEEP-READ.md`; planning runs do the full check.
 
 ## Behavioral Directives
 
@@ -26,12 +24,9 @@ Read and follow `references/DIRECTIVES.md`.
 3. **Classify** — determine the right file:
    - Existing reference file → append a new entry
    - New topic → create `.feature-radar/references/{topic}.md`
-4. **Assess impact** — before writing to references/, answer each question:
-   - New opportunity or feature idea? → state yes/no, suggest file if yes
-   - Way to enhance existing features? → state yes/no, suggest update if yes
-   - Ecosystem trend? → state yes/no, suggest specs/ecosystem-trends.md update if yes
-5. **Checkpoint** — State what was written and the impact assessment results. Ask: "I've updated `references/{topic}.md`. Does this look correct, or should I adjust anything?" Wait for user confirmation before proceeding.
-6. **Update base.md** — increment the references count in Tracking Summary
+4. **Write the entry** — include what it means for this project under Implications.
+5. **Update base.md** — if you created a file, set the references count in Tracking Summary to the actual number of files
+6. **Report** — say what was saved and where. Mention a new opportunity, a change to an existing one, or an ecosystem trend only if the entry clearly suggests one. Do not wait for confirmation; the user can correct the entry afterwards.
 
 ## File Format
 
@@ -61,4 +56,4 @@ Name by the subject being tracked, not the event:
 
 ## Completion Summary
 
-Follow the template in `references/DIRECTIVES.md`, with workflow name "Ref".
+Do not use the full template. Reply in one to three lines: the file, what was added, and a suggested opportunity if there is one.

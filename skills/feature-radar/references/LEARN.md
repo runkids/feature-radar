@@ -2,11 +2,9 @@
 
 Capture reusable knowledge from completed work into `.feature-radar/specs/`.
 
-## Deep Read
+## Before You Start
 
-<HARD-GATE>
-Read and follow `references/DEEP-READ.md` — complete all 6 steps before proceeding.
-</HARD-GATE>
+Keep this quick. Read only Project Context in `base.md`, the file names in `.feature-radar/specs/`, and any file there on the same subject. Skip `references/DEEP-READ.md`; planning runs do the full check.
 
 ## Behavioral Directives
 
@@ -17,7 +15,7 @@ Read and follow `references/DIRECTIVES.md`.
 ## Workflow
 
 1. **Identify the source** — use what the user described; ask what was just completed (feature, bug fix, refactor, investigation) only if it is unclear
-2. **Analyze the work** — review recent commits, changed files, and implementation decisions
+2. **Analyze the work** — if the user stated the lesson, use it. If they asked what was learned, review the related commits, changed files, and implementation decisions
 3. **Extract knowledge** — classify each reusable piece into exactly one category, and state the classification in your output:
    - **Pattern**: recurring solution worth replicating (e.g., "three-tier config merge")
    - **Decision**: architectural choice with rationale (e.g., "YAML over JSON because...")
@@ -25,8 +23,8 @@ Read and follow `references/DIRECTIVES.md`.
    - **Technique**: implementation approach that worked well
 
 4. **Write to specs** — create or append to `.feature-radar/specs/{topic}.md`
-5. **Checkpoint** — State what was written and ask: "I've written to `specs/{topic}.md` ({classification type}). Does this look correct, or should I adjust anything?" Wait for user confirmation before proceeding.
-6. **Update base.md** — increment the specs count in Tracking Summary
+5. **Update base.md** — if you created a file, set the specs count in Tracking Summary to the actual number of files
+6. **Report** — say what was saved, where, and its classification. Do not wait for confirmation; the user can correct it afterwards.
 
 ## File Format
 
@@ -50,4 +48,4 @@ Use the format defined in `references/SPEC.md` § 3.4 (`specs/{topic}.md`).
 
 ## Completion Summary
 
-Follow the template in `references/DIRECTIVES.md`, with workflow name "Learn".
+Do not use the full template. Reply in one to three lines: the file, its classification, and the lesson in one sentence.

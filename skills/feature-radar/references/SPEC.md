@@ -38,6 +38,8 @@ The root document. Describes the project and defines classification rules.
 | Project Context | Language, Architecture, Key Feature Areas, Core Philosophy, Inspiration Sources |
 | Feature Inventory | Implemented Features table + Value & Innovation Landscape table |
 | Tracking Summary | Counts per category (see table format below) |
+| Ranking | Optional. Generated table of all open opportunities (see below) |
+| Waiting for You | Optional. Questions from a run where nobody could answer (see below) |
 | Directory Layout | Visual tree of `.feature-radar/` |
 | Classification Rules | Definitions for archive/, opportunities/, specs/, references/ |
 | Maintenance Workflow | How features flow between directories |
@@ -64,6 +66,30 @@ Counts MUST reflect the actual number of files in each directory.
 ```
 
 `Last Reconciled` is the commit up to which `opportunities/` has been checked against the code (see section 5). Omit it outside a git repository.
+
+**Ranking section** (optional):
+
+```markdown
+## Ranking
+
+<!-- ranking:start -->
+| Tier | # | Opportunity | Status | Impact | Effort | Evaluated |
+|------|---|-------------|--------|--------|--------|-----------|
+| {tier or `Not evaluated`} | {nn} | [{title}](opportunities/{nn}-{slug}.md) | {status} | {impact} | {effort} | {date or `—`} |
+<!-- ranking:end -->
+```
+
+The lines between the markers are generated from `opportunities/` by `scripts/ranking.sh`. Never edit them by hand: change the opportunity file and run the script. Rows are ordered by tier, then number. Status reads `Awaiting confirmation` when the item has an `**Implemented**` line.
+
+**Waiting for You section** (optional):
+
+```markdown
+## Waiting for You
+
+- {YYYY-MM-DD}: {question}. Proposal: {what will happen if the user agrees}. Evidence: {commit, code path, or file}
+```
+
+Remove an entry once the user has answered it, and remove the section when it is empty.
 
 **Feature Inventory — Implemented Features table:**
 
@@ -266,9 +292,9 @@ The `## Evaluations` section records how an item was ranked and why, newest firs
 
 - `H` is always favorable: `H` for Effort/Impact means a lot of benefit for the cost.
 - Add an entry when the tier or any score changes. If nothing changed, only update `**Evaluated**`.
-- Never rewrite or delete an older entry. A second evaluation on the same day replaces that day's entry.
+- Never rewrite or delete an older entry. If a score or tier changes again on the same day, add another entry with the same date above the earlier one.
 - `**Tier**` MUST match the newest entry.
-- If the user overrides the ranking, record their tier and say in `**Why**` that it was their decision.
+- If the user overrides the ranking, add an entry with their tier and say in `**Why**` that it was their decision.
 
 ## 4. Lifecycle
 
