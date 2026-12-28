@@ -34,6 +34,9 @@ If everything passes, say so and stop. When validation is the last step of anoth
 | Duplicate number | Ask the user which item keeps it; give the other the next free number |
 | Missing or empty `**Status**` / `**Impact**` / `**Effort**` | Propose a value from the content, ask the user to confirm |
 | Value not allowed by SPEC.md | Map it to the closest allowed value; ask if the meaning would change |
+| Invalid date | Correct it to `YYYY-MM-DD`; if the date is unknown, remove the line |
+| `**Tier**` without `**Evaluated**`, or not matching the newest evaluation | Take both from the newest `## Evaluations` entry; if there is none, remove `**Tier**` |
+| `Deferred` without `**Revisit when**` | Propose a condition from the content, ask the user to confirm |
 | Missing directory | Create it |
 | Missing `base.md` | Generate it per Bootstrap in SKILL.md |
 | Missing or wrong count in `base.md` | Add the row or correct the number |

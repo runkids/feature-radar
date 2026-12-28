@@ -46,6 +46,35 @@ check_field() {
   fi
 }
 
+# check_date FILE KEY — optional field, must be YYYY-MM-DD when present
+check_date() {
+  local value
+  value=$(field_value "$1" "$2") || return 0
+  if ! grep -qE '^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$' <<< "$value"; then
+    error "**$2**: '$value' is not a YYYY-MM-DD date"
+  fi
+}
+
+# check_tier FILE — Tier is optional, but must be dated and match the newest evaluation
+check_tier() {
+  local tier newest
+  newest=$(awk '
+    /^## / { inside = ($0 ~ /^## Evaluations[[:space:]]*$/); next }
+    inside && /^### / { sub(/^### [0-9-]+ — /, ""); sub(/[[:space:]]+$/, ""); print; exit }
+  ' "$1")
+  if ! tier=$(field_value "$1" Tier); then
+    [ -z "$newest" ] || warn "has evaluations but no **Tier**: field"
+    return 0
+  fi
+  check_field "$1" Tier "|Build next|Build soon|Monitor|Skip|"
+  field_value "$1" Evaluated > /dev/null || warn "**Tier**: has no **Evaluated**: date"
+  if [ -z "$newest" ]; then
+    warn "**Tier**: has no entry under '## Evaluations'"
+  elif [ "$newest" != "$tier" ]; then
+    warn "**Tier**: is '$tier' but the newest evaluation says '$newest'"
+  fi
+}
+
 # ─── Layer 1: SKILL.md Frontmatter ──────────────────────────────────────────
 
 if [ -d skills ]; then
@@ -146,11 +175,19 @@ if [ -d ".feature-radar" ]; then
 
       if [ "$dir" = "archive" ]; then
         check_field "$f" Status "|Done|Covered|Rejected|N/A|Deferred|"
+        check_date "$f" Archived
+        if [ "$(field_value "$f" Status || true)" = "Deferred" ] \
+          && [ -z "$(field_value "$f" "Revisit when" || true)" ]; then
+          warn "Deferred item has no **Revisit when**: condition"
+        fi
       else
         check_field "$f" Status "|Open|Partially Done|Low Priority|"
         check_field "$f" Impact "|High|Medium|Low|"
         check_field "$f" Effort "|Low|Medium|High|"
+        check_date "$f" Evaluated
+        check_tier "$f"
       fi
+      check_date "$f" Created
       echo ""
     done
   done

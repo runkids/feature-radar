@@ -23,7 +23,7 @@ Read and follow `references/DIRECTIVES.md`.
    - **Rejected** — decided against implementing
    - **N/A** — not applicable to our architecture
    - **Deferred** — valuable but postponed with rationale
-3. **Create archive file** — write `.feature-radar/archive/{nn}-{slug}.md`
+3. **Create archive file** — write `.feature-radar/archive/{nn}-{slug}.md` with today as `**Archived**`. Keep `**Created**` and `## Evaluations` from the opportunity; drop Tier, Evaluated, Impact, and Effort. For Deferred, set `**Revisit when**`; if the user gave no condition, propose one.
 4. **Checkpoint — Review & Annotate** per `references/WORKFLOW-PATTERNS.md`
 
 5. **Run extraction checklist**:

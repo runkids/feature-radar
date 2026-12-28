@@ -32,7 +32,8 @@ Pick 2-3 suggestions from this menu based on what happened in this session:
 | A high-priority opportunity was identified | `feature-radar #N` — deep-dive on {opportunity name} |
 | Features were archived | `feature-radar what did we learn from {feature}` — extract learnings from the archived work |
 | External observations were recorded | `feature-radar find more about {reference topic}` — expand on the reference |
-| Opportunities backlog is stale (>2 weeks) | `feature-radar find new ideas` — refresh with a new scan |
+| Open items have no `**Evaluated**` date, or one more than 2 weeks old | `feature-radar evaluate` — rank them on current evidence |
+| The newest `**Created**` date is more than 2 weeks old | `feature-radar find new ideas` — refresh with a new scan |
 | Top recommendation was proposed | `enter plan mode` — start implementing the top pick |
 
 Do not end with "this should work" or "try this". End with the summary above.
