@@ -1,17 +1,3 @@
----
-name: feature-radar-ref
-description: |
-  Record external observations, ecosystem trends, and creative inspiration into
-  .feature-radar/references/. MUST use this skill when the user mentions something
-  interesting from outside their project — other tools, articles, approaches, or trends —
-  even casually ("I saw a cool thing in X").
-  Use when the user shares a URL, article, talk, or research finding, notes an ecosystem
-  trend or a related project's notable feature, or asks to bookmark or track external
-  inspiration.
-  Do NOT use for internal learnings/patterns — that's feature-radar-learn's job.
-  Do NOT use for prioritizing features — that's feature-radar's job.
----
-
 # Add Reference
 
 Record external observations into `.feature-radar/references/`.
@@ -19,18 +5,18 @@ Record external observations into `.feature-radar/references/`.
 ## Deep Read
 
 <HARD-GATE>
-Read and follow `../feature-radar/references/DEEP-READ.md` — complete all 6 steps before proceeding.
+Read and follow `references/DEEP-READ.md` — complete all 6 steps before proceeding.
 </HARD-GATE>
 
 ## Behavioral Directives
 
 <HARD-GATE>
-Read and follow `../feature-radar/references/DIRECTIVES.md`.
+Read and follow `references/DIRECTIVES.md`.
 </HARD-GATE>
 
 ## Workflow
 
-1. **Identify the source** — ask the user what they observed:
+1. **Identify the source** — use what the user shared; ask only if it is unclear which of these it is:
    - Interesting project, technique, or creative approach?
    - Ecosystem trend or emerging pattern?
    - Notable feature or solution from a related project?
@@ -49,7 +35,7 @@ Read and follow `../feature-radar/references/DIRECTIVES.md`.
 
 ## File Format
 
-Use the format defined in `../feature-radar/references/SPEC.md` § 3.5 (`references/{topic}.md`).
+Use the format defined in `references/SPEC.md` § 3.5 (`references/{topic}.md`).
 
 ## Naming Convention
 
@@ -75,4 +61,4 @@ Name by the subject being tracked, not the event:
 
 ## Completion Summary
 
-Follow the template in `../feature-radar/references/DIRECTIVES.md`, with skill name "Ref Complete".
+Follow the template in `references/DIRECTIVES.md`, with workflow name "Ref".

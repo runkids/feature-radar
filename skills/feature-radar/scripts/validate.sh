@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Feature Radar Validation Script
-# Validates SKILL.md frontmatter and .feature-radar/ SPEC.md compliance
+# Run from the project root. Validates .feature-radar/ against SPEC.md and,
+# in repositories with a skills/ directory, SKILL.md frontmatter.
 # Exit 0 = pass, Exit 1 = errors found
 set -euo pipefail
 
@@ -16,25 +17,56 @@ error() { echo -e "  ${RED}ERROR${RST}: $1"; errors=$((errors + 1)); }
 warn()  { echo -e "  ${YLW}WARN${RST}:  $1"; warnings=$((warnings + 1)); }
 pass()  { echo -e "  ${GRN}OK${RST}:    $1"; }
 
+# Print the value of the first "**Key**: value" line. Status 1 if there is none.
+field_value() {
+  awk -v key="**$2**:" '
+    index($0, key) == 1 {
+      value = substr($0, length(key) + 1)
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", value)
+      print value
+      found = 1
+      exit
+    }
+    END { exit !found }
+  ' "$1"
+}
+
+# check_field FILE KEY "|Allowed|Values|"
+check_field() {
+  local value
+  if ! value=$(field_value "$1" "$2"); then
+    error "missing **$2**: field"
+  elif [ -z "$value" ]; then
+    error "**$2**: is empty"
+  else
+    case "$3" in
+      *"|$value|"*) ;;
+      *) error "**$2**: '$value' is not one of: $(echo "${3//|/ | }" | sed 's/^ | //; s/ | $//')" ;;
+    esac
+  fi
+}
+
 # ─── Layer 1: SKILL.md Frontmatter ──────────────────────────────────────────
 
-echo ""
-echo "=== Layer 1: SKILL.md Frontmatter ==="
-echo ""
+if [ -d skills ]; then
+  echo ""
+  echo "=== Layer 1: SKILL.md Frontmatter ==="
+  echo ""
+fi
 
 for skill_file in skills/*/SKILL.md; do
   [ -f "$skill_file" ] || continue
   skill_dir=$(basename "$(dirname "$skill_file")")
   echo "[$skill_dir]"
 
-  # Extract frontmatter (between first pair of ---)
-  frontmatter=$(awk '/^---$/{n++; next} n==1' "$skill_file")
-
-  # Check name field
-  name=$(echo "$frontmatter" | grep -E '^name:' | head -1 | sed 's/^name:[[:space:]]*//')
+  # Check name field (frontmatter is between the first pair of ---)
+  name=$(awk '
+    /^---$/ { n++; next }
+    n == 1 && /^name:/ { sub(/^name:[[:space:]]*/, ""); print; exit }
+  ' "$skill_file")
   if [ -z "$name" ]; then
     error "missing 'name' field"
-  elif ! echo "$name" | grep -qE '^[a-z0-9]+(-[a-z0-9]+)*$'; then
+  elif ! grep -qE '^[a-z0-9]+(-[a-z0-9]+)*$' <<< "$name"; then
     error "name '$name' is not kebab-case"
   elif [ "${#name}" -gt 64 ]; then
     error "name is ${#name} chars (max 64)"
@@ -70,7 +102,7 @@ for skill_file in skills/*/SKILL.md; do
     fi
 
     # Warning: description should contain "Use when" or "Trigger phrases"
-    if ! echo "$desc" | grep -qiE 'Use when|Trigger phrases'; then
+    if ! grep -qiE 'Use when|Trigger phrases' <<< "$desc"; then
       warn "description lacks 'Use when' or 'Trigger phrases'"
     fi
   fi
@@ -90,34 +122,64 @@ if [ -d ".feature-radar" ]; then
   echo "=== Layer 2: .feature-radar/ SPEC Compliance ==="
   echo ""
 
-  # Check archive/ and opportunities/ filename format: {nn}-{slug}.md
-  for dir in archive opportunities; do
-    dirpath=".feature-radar/$dir"
-    [ -d "$dirpath" ] || continue
+  echo "[structure]"
+  for dir in archive opportunities specs references; do
+    [ -d ".feature-radar/$dir" ] || error "missing directory ${dir}/"
+  done
+  [ -f ".feature-radar/base.md" ] || error "missing base.md"
+  echo ""
 
-    for f in "$dirpath"/*.md; do
+  # archive/ and opportunities/: filename format and required fields
+  numbers=""
+  for dir in archive opportunities; do
+    for f in ".feature-radar/$dir"/*.md; do
       [ -f "$f" ] || continue
       fname=$(basename "$f")
       echo "[$dir/$fname]"
 
-      if ! echo "$fname" | grep -qE '^[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*\.md$'; then
+      if ! grep -qE '^[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*\.md$' <<< "$fname"; then
         error "filename '$fname' does not match {nn}-{slug}.md format"
       else
         pass "filename format OK"
+        numbers="${numbers}${fname%%-*}"$'\n'
       fi
 
-      # Check required fields based on directory
-      content=$(cat "$f")
-      if ! echo "$content" | grep -q '^\*\*Status\*\*:'; then
-        error "missing **Status**: field"
+      if [ "$dir" = "archive" ]; then
+        check_field "$f" Status "|Done|Covered|Rejected|N/A|Deferred|"
+      else
+        check_field "$f" Status "|Open|Partially Done|Low Priority|"
+        check_field "$f" Impact "|High|Medium|Low|"
+        check_field "$f" Effort "|Low|Medium|High|"
       fi
+      echo ""
+    done
+  done
 
-      if [ "$dir" = "opportunities" ]; then
-        for field in Impact Effort; do
-          if ! echo "$content" | grep -q "^\*\*${field}\*\*:"; then
-            error "missing **${field}**: field"
-          fi
-        done
+  # Numbers are shared across archive/ and opportunities/
+  duplicates=$(printf '%s' "$numbers" | sort | uniq -d)
+  if [ -n "$duplicates" ]; then
+    echo "[numbering]"
+    for nn in $duplicates; do
+      error "number ${nn} is used more than once across archive/ and opportunities/"
+    done
+    echo ""
+  fi
+
+  # specs/ and references/: topic filenames and classification
+  for dir in specs references; do
+    for f in ".feature-radar/$dir"/*.md; do
+      [ -f "$f" ] || continue
+      fname=$(basename "$f")
+      echo "[$dir/$fname]"
+      if ! grep -qE '^[a-z0-9]+(-[a-z0-9]+)*\.md$' <<< "$fname"; then
+        warn "filename '$fname' is not kebab-case"
+      else
+        pass "filename format OK"
+      fi
+      # ecosystem-trends.md is a running log, not a classified learning
+      if [ "$dir" = "specs" ] && [ "$fname" != "ecosystem-trends.md" ] \
+        && ! grep -qE '^## (Pattern|Decision|Pitfall|Technique)[[:space:]]*$' "$f"; then
+        warn "no '## Pattern', '## Decision', '## Pitfall' or '## Technique' section"
       fi
       echo ""
     done
@@ -136,13 +198,19 @@ if [ -d ".feature-radar" ]; then
 
       # Extract count from base.md tracking table
       # Format: | archive/ | {n} | ...
-      reported=$(grep -E "^\|[[:space:]]*${dir}/" ".feature-radar/base.md" 2>/dev/null \
-        | head -1 \
-        | awk -F'|' '{gsub(/[[:space:]]/, "", $3); print $3}')
+      reported=$(awk -F'|' -v dir="${dir}/" '
+        /^\|/ {
+          category = $2
+          gsub(/[[:space:]`]/, "", category)
+          if (category == dir) { gsub(/[[:space:]]/, "", $3); print $3; exit }
+        }
+      ' ".feature-radar/base.md")
 
-      if [ -n "$reported" ] && [ "$reported" != "$actual" ]; then
+      if [ -z "$reported" ]; then
+        warn "${dir}/ has no count in the base.md Tracking Summary"
+      elif [ "$reported" != "$actual" ]; then
         warn "${dir}/ count mismatch: base.md says ${reported}, actual ${actual}"
-      elif [ -n "$reported" ]; then
+      else
         pass "${dir}/ count: ${actual}"
       fi
     done

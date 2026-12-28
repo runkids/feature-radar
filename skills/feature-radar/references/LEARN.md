@@ -1,15 +1,3 @@
----
-name: feature-radar-learn
-description: |
-  Extract reusable patterns, architectural decisions, and pitfalls from completed work
-  into .feature-radar/specs/. Captures the "why" behind choices so future sessions build
-  on past experience. MUST use this skill when the user reflects on what worked or didn't,
-  wants to record a decision or pattern for future use, or hit a dead end worth documenting.
-  Use when the user asks to remember, document, or extract lessons from recent work.
-  Do NOT use for recording external observations — that's feature-radar-ref's job.
-  Do NOT use for archiving completed features — that's feature-radar-archive's job.
----
-
 # Extract Learnings
 
 Capture reusable knowledge from completed work into `.feature-radar/specs/`.
@@ -17,18 +5,18 @@ Capture reusable knowledge from completed work into `.feature-radar/specs/`.
 ## Deep Read
 
 <HARD-GATE>
-Read and follow `../feature-radar/references/DEEP-READ.md` — complete all 6 steps before proceeding.
+Read and follow `references/DEEP-READ.md` — complete all 6 steps before proceeding.
 </HARD-GATE>
 
 ## Behavioral Directives
 
 <HARD-GATE>
-Read and follow `../feature-radar/references/DIRECTIVES.md`.
+Read and follow `references/DIRECTIVES.md`.
 </HARD-GATE>
 
 ## Workflow
 
-1. **Identify the source** — ask the user what was just completed (feature, bug fix, refactor, investigation)
+1. **Identify the source** — use what the user described; ask what was just completed (feature, bug fix, refactor, investigation) only if it is unclear
 2. **Analyze the work** — review recent commits, changed files, and implementation decisions
 3. **Extract knowledge** — classify each reusable piece into exactly one category, and state the classification in your output:
    - **Pattern**: recurring solution worth replicating (e.g., "three-tier config merge")
@@ -42,7 +30,7 @@ Read and follow `../feature-radar/references/DIRECTIVES.md`.
 
 ## File Format
 
-Use the format defined in `../feature-radar/references/SPEC.md` § 3.4 (`specs/{topic}.md`).
+Use the format defined in `references/SPEC.md` § 3.4 (`specs/{topic}.md`).
 
 ## Guidelines
 
@@ -62,4 +50,4 @@ Use the format defined in `../feature-radar/references/SPEC.md` § 3.4 (`specs/{
 
 ## Completion Summary
 
-Follow the template in `../feature-radar/references/DIRECTIVES.md`, with skill name "Learn Complete".
+Follow the template in `references/DIRECTIVES.md`, with workflow name "Learn".
