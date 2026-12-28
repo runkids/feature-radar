@@ -56,6 +56,15 @@ The root document. Describes the project and defines classification rules.
 
 Counts MUST reflect the actual number of files in each directory.
 
+**Tracking Summary metadata** (optional, below the table):
+
+```markdown
+**Last Reconciled**: {full commit hash} ({YYYY-MM-DD})
+**Development Handoff**: {file containing the handoff note, or `declined`}
+```
+
+`Last Reconciled` is the commit up to which `opportunities/` has been checked against the code (see section 5). Omit it outside a git repository.
+
 **Feature Inventory — Implemented Features table:**
 
 ```markdown
@@ -124,6 +133,7 @@ An open feature not yet implemented.
 **Status**: {status}
 **Impact**: {impact}
 **Effort**: {effort}
+**Implemented**: {code paths / commits, only when finished and awaiting archival}
 **Ref**: {upstream issue/PR links, if any}
 
 ## Description
@@ -143,6 +153,7 @@ An open feature not yet implemented.
 | Status | YES | `Open` \| `Partially Done` \| `Low Priority` |
 | Impact | YES | `High` \| `Medium` \| `Low` |
 | Effort | YES | `Low` \| `Medium` \| `High` |
+| Implemented | NO | Code paths or commit references. Marks work reported as finished but not yet confirmed and archived |
 | Ref | NO | URL(s) to issues, PRs, or external references |
 
 **Effort guidelines:**
@@ -272,6 +283,13 @@ To verify state consistency, perform:
 1. Count actual files in `archive/`, `opportunities/`, `specs/`, `references/`
 2. Compare with counts in `base.md` Tracking Summary table
 3. If mismatch: update `base.md` counts
+
+**Code verification:**
+
+1. Compare `opportunities/` with commits made since `Last Reconciled`, or with the current code if no commit is recorded
+2. Treat an `**Implemented**` line as a claim to verify, not as proof
+3. Archive an item or change its Status only after the user confirms
+4. Update `Last Reconciled` once every proposed change has been answered
 
 **Extraction audit:**
 

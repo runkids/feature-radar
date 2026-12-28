@@ -22,14 +22,16 @@ Parse the user argument BEFORE any other logic. Determine the mode:
 |----------|------|--------|
 | (none) or `full` | full | 1-6 (all) |
 | `quick` | quick | 1-3 only |
-| `evaluate` | evaluate | reconciliation → 5-6 (skip 1-3) |
+| `evaluate` | evaluate | 5-6 only |
 | `#N` (e.g. `#2`) | focus | Read opportunity N → Phase 5 (single item) → Phase 6 |
+
+If `.feature-radar/` already exists, complete "Subsequent Runs" in every mode before running any phase.
 
 Route rules:
 - **full**: Follow normal workflow (Phase 1-6).
 - **quick**: Execute Phase 1-3, then skip to Completion Summary.
-- **evaluate**: Run "Subsequent Runs" reconciliation (steps 1-2), then jump directly to Phase 5-6.
-- **focus (#N)**: Read `.feature-radar/opportunities/{N}-*.md`. If not found, list available opportunities and ask user to pick. Then run Phase 5 for that single opportunity, followed by Phase 6.
+- **evaluate**: Jump directly to Phase 5-6.
+- **focus (#N)**: Read `.feature-radar/opportunities/{N}-*.md`. If catch-up just archived it, report that and stop. If not found, list available opportunities and ask user to pick. Then run Phase 5 for that single opportunity, followed by Phase 6.
 
 State the detected mode before proceeding: "Mode: {mode}"
 </HARD-GATE>
@@ -73,7 +75,7 @@ Read `references/SPEC.md` first, then fill `{placeholders}` with project-specifi
 Key sections to generate:
 - **Project Context** — detected language, architecture, key feature areas, core philosophy, inspiration sources
 - **Feature Inventory** — implemented features table + value & innovation landscape table
-- **Tracking Summary** — counts per category (start at 0)
+- **Tracking Summary** — counts per category (start at 0), plus `**Last Reconciled**` set to the current commit
 - **Directory Layout** — tree view
 - **Classification Rules** — per references/SPEC.md §3.2-3.5
 - **Maintenance Workflow** — feature flow between directories
@@ -81,14 +83,17 @@ Key sections to generate:
 
 After creating the directory, ask the user:
 **"Should I add `.feature-radar/` to `.gitignore`?"**
-(Recommended if the tracking data is internal and shouldn't be committed.)
+(Recommended if the tracking data is internal and shouldn't be committed. Mention the trade-off: ignored files are missing from other worktrees, clones, and cloud sessions.)
+
+Then offer the development handoff note per `references/CATCH-UP.md` step 5.
 
 ## Subsequent Runs
 
 On subsequent runs (`.feature-radar/` already exists):
 1. Read existing `base.md` — do NOT overwrite
 2. Run reconciliation per `references/DEEP-READ.md` steps 2-6
-3. Proceed to Mode Routing
+3. Run catch-up per `references/CATCH-UP.md` — find work finished in other sessions and confirm updates with the user
+4. Continue with the phases for the detected mode
 
 ## Behavioral Directives
 
