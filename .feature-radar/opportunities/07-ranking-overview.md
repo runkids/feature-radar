@@ -3,6 +3,7 @@
 **Status**: Open
 **Impact**: Medium
 **Effort**: Low
+**Implemented**: 8c17198, `skills/feature-radar/scripts/ranking.sh`
 **Ref**: https://github.com/MrLesk/Backlog.md
 **Created**: 2026-12-28
 **Tier**: Build soon
@@ -28,4 +29,13 @@ Yes. It makes the saved evaluations easier to use without adding a command.
 | M | M | M | H | H | H |
 
 **Why**: Demand rose from L to M on the same day: the README image needed a one-off script to collect the ranking from every opportunity file, and it will go stale at the next evaluation. The ranking table itself exists only in the conversation. Backlog.md, a comparable tool, offers a board view over its Markdown files.
+**Would change if**: Users say they reread the ranking between sessions, which would move it to Build next.
+
+### 2026-12-28 — Build soon
+
+| Demand | Value | Innovation | Effort/Impact | Fit | Timing |
+|--------|-------|------------|---------------|-----|--------|
+| L | M | M | H | H | H |
+
+**Why**: Found during this run: the ranking table exists only in the conversation, and rebuilding it means opening every opportunity file. Backlog.md, a comparable tool, offers a board view over its Markdown files.
 **Would change if**: Users say they reread the ranking between sessions, which would move it to Build next.

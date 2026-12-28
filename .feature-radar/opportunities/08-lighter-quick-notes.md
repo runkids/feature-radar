@@ -3,6 +3,7 @@
 **Status**: Open
 **Impact**: Medium
 **Effort**: Low
+**Implemented**: 8c17198, `skills/feature-radar/references/REF.md`, `skills/feature-radar/references/LEARN.md`
 **Created**: 2026-12-28
 **Tier**: Build soon
 **Evaluated**: 2026-12-28

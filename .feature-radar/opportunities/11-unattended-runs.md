@@ -3,6 +3,7 @@
 **Status**: Open
 **Impact**: Medium
 **Effort**: Medium
+**Implemented**: 8c17198, `skills/feature-radar/references/DIRECTIVES.md` (When Nobody Can Answer)
 **Created**: 2026-12-28
 **Tier**: Monitor
 **Evaluated**: 2026-12-28
